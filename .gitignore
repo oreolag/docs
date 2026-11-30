@@ -17,3 +17,5 @@ localhost.yml
 /mgmt/ansible-collection/ansible_collection_readme_*.md
 
 /cli/playbooks/playbooks_readme_*.md
+
+/cli/workflows/workflows_readme_*.md

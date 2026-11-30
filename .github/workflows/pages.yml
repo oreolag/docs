@@ -44,6 +44,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 import_readme.py playbooks
         working-directory: .
+      - name: Generate Workflows README sections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 import_readme.py workflows
+        working-directory: .
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:

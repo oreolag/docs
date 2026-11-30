@@ -20,6 +20,9 @@ export const cliSource = loader({
         if (node.name === 'Playbooks') {
           return { ...node, name: createElement(Link, { href: '/cli/playbooks' }, 'Playbooks') };
         }
+        if (node.name === 'Workflows') {
+          return { ...node, name: createElement(Link, { href: '/cli/workflows' }, 'Workflows') };
+        }
         return node;
       },
     }],
