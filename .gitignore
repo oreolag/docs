@@ -13,3 +13,5 @@ localhost.yml
 
 /cli/cli_readme_*.md
 /mgmt/mgmt_readme_*.md
+
+/mgmt/ansible-collection/ansible_collection_readme_*.md

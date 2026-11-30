@@ -4,9 +4,12 @@
 Usage:
     python3 import_readme.py cli
     python3 import_readme.py mgmt
+    python3 import_readme.py ansible-collection
 
 Each pair <!-- docs:<target>_readme_<section>:start --> / <!-- ...:end -->
 creates <target>/<target>_readme_<section>.md alongside index.mdx.
+For ansible-collection, markers use ansible_collection_readme_<section>
+and files are generated under mgmt/ansible-collection/.
 Generated files are ignored by Git. Source repositories are never modified.
 """
 
@@ -71,9 +74,11 @@ def write_section(destination, content, title):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("target", choices=["cli", "mgmt"])
+    parser.add_argument("target", choices=["cli", "mgmt", "ansible-collection"])
     args = parser.parse_args()
     docs_root = Path(__file__).resolve().parent
+    marker_target = args.target.replace("-", "_")
+    output_dir = docs_root / ("mgmt/ansible-collection" if args.target == "ansible-collection" else args.target)
     try:
         # Resolve main first: the branch-based raw URL can briefly serve stale content.
         request = Request(
@@ -90,11 +95,11 @@ def main():
         with urlopen(source, timeout=30) as response:
             markdown = response.read().decode("utf-8")
         # Validate every section before changing any generated file.
-        sections = extract_sections(markdown, args.target)
+        sections = extract_sections(markdown, marker_target)
         for name, content in sections.items():
-            section = name[len(f"{args.target}_readme_"):]
+            section = name[len(f"{marker_target}_readme_"):]
             title = "Introduction" if section == "intro" else section.replace("_", " ").capitalize()
-            destination = docs_root / args.target / f"{name}.md"
+            destination = output_dir / f"{name}.md"
             changed = write_section(destination, content, title)
             print(f'{"Generated" if changed else "Unchanged"}: {destination}')
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:

@@ -42,6 +42,9 @@ export const mgmtSource = loader({
         if (node.name === 'Getting started') {
           return { ...node, name: createElement(Link, { href: '/mgmt' }, 'Getting started') };
         }
+        if (node.name === 'Ansible Collection') {
+          return { ...node, name: createElement(Link, { href: '/mgmt/ansible-collection' }, 'Ansible Collection') };
+        }
         return node;
       },
     }],
