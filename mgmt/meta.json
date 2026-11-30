@@ -5,8 +5,6 @@
     "Installation",
     "how-it-works",
     "---Ansible Collection---",
-    "ansible-collection/examples",
-    "---System management---",
-    "system-management/incus-installation"
+    "ansible-collection/examples"
   ]
 }
