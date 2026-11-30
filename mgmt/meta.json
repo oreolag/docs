@@ -4,11 +4,11 @@
     "---Getting started---",
     "Installation",
     "how-it-works",
-    "---odev---",
-    "odev/installation",
-    "odev/user-management",
-    "odev/cmdb",
-    "odev/uninstall",
+    "---Ansible Collection---",
+    "ansible-collection/installation",
+    "ansible-collection/user-management",
+    "ansible-collection/cmdb",
+    "ansible-collection/uninstall",
     "---System management---",
     "system-management/incus-installation"
   ]
