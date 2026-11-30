@@ -5,10 +5,7 @@
     "Installation",
     "how-it-works",
     "---Ansible Collection---",
-    "ansible-collection/installation",
-    "ansible-collection/user-management",
-    "ansible-collection/cmdb",
-    "ansible-collection/uninstall",
+    "ansible-collection/examples",
     "---System management---",
     "system-management/incus-installation"
   ]
