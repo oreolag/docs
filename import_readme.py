@@ -5,11 +5,13 @@ Usage:
     python3 import_readme.py cli
     python3 import_readme.py mgmt
     python3 import_readme.py ansible-collection
+    python3 import_readme.py playbooks
 
 Each pair <!-- docs:<target>_readme_<section>:start --> / <!-- ...:end -->
 creates <target>/<target>_readme_<section>.md alongside index.mdx.
 For ansible-collection, markers use ansible_collection_readme_<section>
 and files are generated under mgmt/ansible-collection/.
+Playbooks sections are generated under cli/playbooks/.
 Generated files are ignored by Git. Source repositories are never modified.
 """
 
@@ -74,11 +76,12 @@ def write_section(destination, content, title):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("target", choices=["cli", "mgmt", "ansible-collection"])
+    parser.add_argument("target", choices=["cli", "mgmt", "ansible-collection", "playbooks"])
     args = parser.parse_args()
     docs_root = Path(__file__).resolve().parent
     marker_target = args.target.replace("-", "_")
-    output_dir = docs_root / ("mgmt/ansible-collection" if args.target == "ansible-collection" else args.target)
+    output_paths = {"ansible-collection": "mgmt/ansible-collection", "playbooks": "cli/playbooks"}
+    output_dir = docs_root / output_paths.get(args.target, args.target)
     try:
         # Resolve main first: the branch-based raw URL can briefly serve stale content.
         request = Request(

@@ -17,6 +17,9 @@ export const cliSource = loader({
         if (node.name === 'Getting started') {
           return { ...node, name: createElement(Link, { href: '/cli' }, 'Getting started') };
         }
+        if (node.name === 'Playbooks') {
+          return { ...node, name: createElement(Link, { href: '/cli/playbooks' }, 'Playbooks') };
+        }
         return node;
       },
     }],

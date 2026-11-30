@@ -33,6 +33,9 @@ jobs:
       - name: Generate Ansible Collection README sections
         run: python3 import_readme.py ansible-collection
         working-directory: .
+      - name: Generate Playbooks README sections
+        run: python3 import_readme.py playbooks
+        working-directory: .
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
