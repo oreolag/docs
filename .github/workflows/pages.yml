@@ -25,15 +25,23 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
       - name: Generate CLI README sections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 import_readme.py cli
         working-directory: .
       - name: Generate Management README sections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 import_readme.py mgmt
         working-directory: .
       - name: Generate Ansible Collection README sections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 import_readme.py ansible-collection
         working-directory: .
       - name: Generate Playbooks README sections
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 import_readme.py playbooks
         working-directory: .
       - name: Set up Node.js

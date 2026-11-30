@@ -17,6 +17,7 @@ Generated files are ignored by Git. Source repositories are never modified.
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -89,6 +90,9 @@ def main():
             headers={"Accept": "application/vnd.github+json",
                      "Cache-Control": "no-cache", "User-Agent": "oreol-readme-importer"},
         )
+        token = os.environ.get("GITHUB_TOKEN")
+        if token:
+            request.add_header("Authorization", f"Bearer {token}")
         with urlopen(request, timeout=30) as response:
             commit = json.load(response)["sha"]
         if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
