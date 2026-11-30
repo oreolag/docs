@@ -12,7 +12,7 @@ export const { staticGET: GET } = createSearchAPI('advanced', {
     ...mgmtSource.getPages().map((page) => ({
       id: page.url, title: page.data.title, description: page.data.description,
       url: page.url, structuredData: page.data.structuredData,
-      breadcrumbs: ['Management', ...(page.slugs[0] === 'odev' ? ['odev'] : page.slugs[0] === 'system-management' ? ['System management'] : ['Introduction'])],
+      breadcrumbs: ['Management', ...(page.slugs[0] === 'ansible-collection' ? ['Ansible Collection'] : ['Getting started'])],
     })),
   ],
 });
